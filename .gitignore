@@ -1,0 +1,26 @@
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environment (PENTING: Jangan upload folder ini)
+.venv/
+env/
+venv/
+ENV/
+
+# Database (Supaya data pribadimu tidak menimpa data teman)
+db.sqlite3
+db.sqlite3-journal
+
+# Django secrets & logs
+.env
+*.log
+local_settings.py
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# UV lock file (Opsional, tapi biasanya tetap diupload agar versi library sama)
+# .python-version

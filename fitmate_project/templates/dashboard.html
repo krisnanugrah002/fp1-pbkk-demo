@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="max-w-4xl mx-auto p-6 bg-white shadow-lg rounded-lg mt-10">
+    <h2 class="text-3xl font-bold text-gray-800 mb-6 border-b pb-2">Daily Dashboard <span class="text-sm font-normal text-gray-500">({% now "Y-m-d" %})</span></h2>
+    
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+        <div class="p-4 bg-blue-50 border-l-4 border-blue-500 rounded">
+            <p class="text-gray-600 uppercase text-xs font-bold">Status Tubuh</p>
+            <p class="text-xl"><strong>BMI:</strong> {{ profile.bmi_result }} | <strong>Goal:</strong> {{ profile.tdee_result }} kcal</p>
+        </div>
+        <div class="p-4 bg-green-50 border-l-4 border-green-500 rounded">
+            <p class="text-gray-600 uppercase text-xs font-bold">Progres Kalori</p>
+            <p class="text-xl text-green-700 font-bold">{{ total_consumed }} <span class="text-sm font-normal text-gray-500">/ {{ profile.tdee_result }} kcal</span></p>
+            <p class="text-sm text-gray-600 italic">Sisa: {{ remaining }} kcal</p>
+        </div>
+    </div>
+
+    <div class="bg-gray-50 p-6 rounded-xl mb-8">
+        <h3 class="text-xl font-semibold mb-4 text-gray-700">Log Food</h3>
+        <form method="post" class="space-y-4">
+            {% csrf_token %}
+            <div class="grid grid-cols-1 gap-4">
+                {{ form.as_p }}
+            </div>
+            <button type="submit" class="w-full md:w-auto px-6 py-2 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-lg transition duration-200">
+                + Add Food
+            </button>
+        </form>
+    </div>
+
+    <h3 class="text-xl font-semibold mb-4 text-gray-700">Today's Entries</h3>
+    <div class="overflow-x-auto">
+        <table class="min-w-full bg-white border border-gray-200">
+            <thead class="bg-gray-100 text-gray-700 uppercase text-sm">
+                <tr>
+                    <th class="py-3 px-4 text-left border-b">Food</th>
+                    <th class="py-3 px-4 text-left border-b">Weight (g)</th>
+                    <th class="py-3 px-4 text-left border-b">Calories</th>
+                    <th class="py-3 px-4 text-left border-b">Time</th>
+                </tr>
+            </thead>
+            <tbody class="text-gray-600">
+                {% for log in logs %}
+                <tr class="hover:bg-gray-50 border-b">
+                    <td class="py-3 px-4">{{ log.food_name }}</td>
+                    <td class="py-3 px-4">{{ log.food_weight }}g</td>
+                    <td class="py-3 px-4 font-semibold text-orange-600">{{ log.calories }} kcal</td>
+                    <td class="py-3 px-4 text-sm">{{ log.created_at|time }}</td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="4" class="py-6 text-center text-gray-400 italic">Belum ada makanan yang dicatat hari ini.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

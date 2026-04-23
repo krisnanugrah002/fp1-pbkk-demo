@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="min-h-[80vh] flex flex-col justify-center items-center">
+    <div class="bg-white p-8 rounded-2xl shadow-xl border border-gray-100 w-full max-w-md">
+        <div class="text-center mb-8">
+            <h2 class="text-3xl font-extrabold text-gray-800">Selamat Datang</h2>
+            <p class="text-gray-500 mt-2">Silakan login ke akun FitMate Anda</p>
+        </div>
+
+        {% if form.errors %}
+            <div class="bg-red-50 border-l-4 border-red-500 p-4 mb-6">
+                <p class="text-red-700 text-sm font-medium">Username atau password salah. Silakan coba lagi.</p>
+            </div>
+        {% endif %}
+
+        <form method="post" action="{% url 'login' %}" class="space-y-6">
+            {% csrf_token %}
+            
+            <div class="space-y-4 text-gray-700">
+                {% for field in form %}
+                    <div class="flex flex-col">
+                        <label class="text-sm font-semibold mb-1">{{ field.label }}</label>
+                        {{ field }}
+                        {% if field.errors %}
+                            <p class="text-red-500 text-xs mt-1">{{ field.errors.0 }}</p>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+            </div>
+
+            <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-xl transition duration-300 shadow-lg transform hover:-translate-y-1">
+                Masuk ke FitMate
+            </button>
+        </form>
+
+        <div class="mt-8 pt-6 border-t border-gray-100 text-center">
+            <p class="text-gray-600 text-sm">
+                Belum punya akun? 
+                <a href="{% url 'register' %}" class="text-blue-600 font-bold hover:underline">Daftar sekarang</a>
+            </p>
+        </div>
+    </div>
+    
+</div>
+
+<script>
+    const inputs = document.querySelectorAll('input[type="text"], input[type="password"]');
+    inputs.forEach(input => {
+        input.classList.add('w-full', 'px-4', 'py-3', 'rounded-lg', 'bg-gray-50', 'border', 'border-gray-200', 'focus:ring-2', 'focus:ring-blue-500', 'focus:outline-none', 'transition', 'duration-200');
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="max-w-5xl mx-auto py-8">
+    <div class="flex items-center justify-between mb-6">
+        <div>
+            <h2 class="text-2xl font-bold text-gray-800">All-Time Log History</h2>
+            <p class="text-sm text-gray-500">Daftar lengkap konsumsi makanan Anda sejak awal.</p>
+        </div>
+        <div class="bg-blue-100 text-blue-700 px-4 py-2 rounded-full text-sm font-semibold">
+            Total Entry: {{ logs|length }}
+        </div>
+    </div>
+
+    <div class="bg-white shadow-md rounded-xl overflow-hidden border border-gray-100">
+        <table class="min-w-full divide-y divide-gray-200">
+            <thead class="bg-gray-50">
+                <tr>
+                    <th class="px-6 py-4 text-left text-xs font-bold text-gray-500 uppercase tracking-wider">Tanggal & Waktu</th>
+                    <th class="px-6 py-4 text-left text-xs font-bold text-gray-500 uppercase tracking-wider">Nama Makanan</th>
+                    <th class="px-6 py-4 text-left text-xs font-bold text-gray-500 uppercase tracking-wider">Kalori</th>
+                    <th class="px-6 py-4 text-center text-xs font-bold text-gray-500 uppercase tracking-wider">Aksi</th>
+                </tr>
+            </thead>
+            <tbody class="bg-white divide-y divide-gray-200">
+                {% for log in logs %}
+                <tr class="hover:bg-gray-50 transition duration-150">
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-600 font-medium">
+                        {{ log.created_at|date:"d M Y" }} 
+                        <span class="text-gray-400 text-xs ml-1">{{ log.created_at|date:"H:i" }}</span>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-800 font-semibold">
+                        {{ log.food_name }}
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-orange-600 font-bold">
+                        {{ log.calories }} <span class="text-xs font-normal text-gray-400 italic">kcal</span>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-center text-sm font-medium">
+                        <a href="{% url 'delete_log' log.pk %}" 
+                           onclick="return confirm('Apakah Anda yakin ingin menghapus data ini?')"
+                           class="text-red-500 hover:text-red-700 bg-red-50 hover:bg-red-100 px-3 py-1 rounded-md transition duration-200">
+                            Delete
+                        </a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="4" class="px-6 py-10 text-center text-gray-400 italic">
+                        Belum ada riwayat makan. Mulai catat di Dashboard!
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
